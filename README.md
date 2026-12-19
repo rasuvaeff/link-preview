@@ -18,7 +18,7 @@ Russian version: [README.ru.md](README.ru.md).
 
 ## Requirements
 
-- PHP 8.3-8.5 (8.6 is checked in CI as experimental) with `dom`, `libxml`, `mbstring`, `intl`, `ctype`, `filter`
+- PHP 8.3-8.6 with `dom`, `libxml`, `mbstring`, `intl`, `ctype`, `filter`
 - `psr/http-client`, `psr/http-factory`, `psr/http-message`
 - `rasuvaeff/json-ld` (the JSON-LD 1.1 processor behind the JSON-LD source), `rasuvaeff/result`, `rasuvaeff/schema` (reads the JSON answers of oEmbed, Wikipedia and Rutube internally; pulls `rasuvaeff/property-testing-core` in at runtime)
 - A PSR-18 client and a PSR-17 request factory. The recommended client is [`rasuvaeff/pinned-http-client`](https://github.com/rasuvaeff/pinned-http-client) (DNS pinning, brings Guzzle's PSR-17 factory); any other works (Guzzle, Symfony HttpClient + Nyholm PSR-7, ...)
