@@ -18,7 +18,7 @@ English version: [README.md](README.md).
 
 ## Требования
 
-- PHP 8.3-8.5 (8.6 проверяется в CI как экспериментальная) с `dom`, `libxml`, `mbstring`, `intl`, `ctype`, `filter`
+- PHP 8.3-8.6 с `dom`, `libxml`, `mbstring`, `intl`, `ctype`, `filter`
 - `psr/http-client`, `psr/http-factory`, `psr/http-message`
 - `rasuvaeff/json-ld` (процессор JSON-LD 1.1 за источником JSON-LD), `rasuvaeff/result`, `rasuvaeff/schema` (внутри разбирает JSON-ответы oEmbed, Wikipedia и Rutube; тянет `rasuvaeff/property-testing-core` в runtime)
 - PSR-18 клиент и PSR-17 фабрика запросов. Рекомендуемый клиент - [`rasuvaeff/pinned-http-client`](https://github.com/rasuvaeff/pinned-http-client) (DNS-пиннинг, приносит PSR-17 фабрику Guzzle); подойдёт и любой другой (Guzzle, Symfony HttpClient + Nyholm PSR-7, ...)
