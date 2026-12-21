@@ -30,6 +30,7 @@ final readonly class Schemas
 
     /**
      * An oEmbed answer (oembed.com), the fields this package reads.
+     * @return SchemaInterface<*>
      */
     public static function oEmbed(): SchemaInterface
     {
@@ -50,6 +51,7 @@ final readonly class Schemas
 
     /**
      * The Wikipedia REST `page/summary` answer.
+     * @return SchemaInterface<*>
      */
     public static function wikipediaSummary(): SchemaInterface
     {
@@ -67,6 +69,7 @@ final readonly class Schemas
 
     /**
      * The Rutube `api/video/<id>` answer.
+     * @return SchemaInterface<*>
      */
     public static function rutubeVideo(): SchemaInterface
     {
@@ -84,6 +87,7 @@ final readonly class Schemas
     /**
      * @return Result<array<string, mixed>, string> the parsed answer, or where it is wrong: `$.path: kind`
      *         pairs, never a value from the input
+     * @param SchemaInterface<*> $schema
      */
     public static function parse(SchemaInterface $schema, string $json): Result
     {
@@ -127,12 +131,14 @@ final readonly class Schemas
     /**
      * A side in pixels as services actually send it: a number, a numeric string, or
      * something else (`"100%"`) that is read as unknown rather than spoiling the answer.
+     * @return SchemaInterface<*>
      */
     private static function dimension(): SchemaInterface
     {
         return Schema::union([Schema::int(), Schema::float(), Schema::string()])->nullable()->optional();
     }
 
+    /** @return SchemaInterface<*> */
     private static function text(): SchemaInterface
     {
         return Schema::string()->nullable()->optional();
