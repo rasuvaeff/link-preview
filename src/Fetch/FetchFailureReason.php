@@ -15,7 +15,7 @@ enum FetchFailureReason: string
     /** the URL, or a redirect target, was turned down by the {@see UrlPolicy} */
     case PolicyRejected = 'policy_rejected';
 
-    /** the PSR-18 client could not reach the host (`NetworkExceptionInterface`) */
+    /** the PSR-18 client could not reach the host (`NetworkExceptionInterface`), or the connection was lost while the body was read */
     case Network = 'network';
 
     /**

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Rasuvaeff\LinkPreview\Tests\Support;
 
+use GuzzleHttp\Psr7\FnStream;
 use GuzzleHttp\Psr7\Response;
+use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -100,6 +102,21 @@ final class Http
     public static function html(string $body, string $contentType = 'text/html; charset=utf-8', int $status = 200): Response
     {
         return new Response($status, ['Content-Type' => $contentType], $body);
+    }
+
+    /**
+     * A 200 whose connection drops while the body is read: the first read answers, the second one throws.
+     */
+    public static function broken(string $contentType, string $start): Response
+    {
+        $reads = 0;
+
+        return new Response(200, ['Content-Type' => $contentType], FnStream::decorate(Utils::streamFor(''), [
+            'eof' => static fn(): bool => false,
+            'read' => static function (int $length) use ($start, &$reads): string {
+                return ++$reads === 1 ? $start : throw new \RuntimeException('Unable to read from stream');
+            },
+        ]));
     }
 
     public static function redirect(string $location, int $status = 302): Response
