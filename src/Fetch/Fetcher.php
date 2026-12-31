@@ -305,8 +305,8 @@ final readonly class Fetcher
 
         $body = $this->read($response, $maxBytes);
 
-        if ($body === null) {
-            return $this->failure(FetchFailureReason::TooLarge);
+        if ($body instanceof FetchFailureReason) {
+            return $this->failure($body);
         }
 
         if ($rejectEmpty && $body === '') {
@@ -326,13 +326,18 @@ final readonly class Fetcher
         ));
     }
 
-    private function read(ResponseInterface $response, int $maxBytes): ?string
+    private function read(ResponseInterface $response, int $maxBytes): string|FetchFailureReason
     {
         $stream = $response->getBody();
         $body = '';
 
         while (!$stream->eof()) {
-            $chunk = $stream->read(8192);
+            try {
+                $chunk = $stream->read(8192);
+            } catch (\RuntimeException) {
+                // a client that streams the body reports a lost connection here, not from sendRequest()
+                return FetchFailureReason::Network;
+            }
 
             if ($chunk === '') {
                 break;
@@ -341,7 +346,7 @@ final readonly class Fetcher
             $body .= $chunk;
 
             if (\strlen($body) > $maxBytes) {
-                return null;
+                return FetchFailureReason::TooLarge;
             }
         }
 

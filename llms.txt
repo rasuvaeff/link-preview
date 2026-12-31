@@ -83,7 +83,7 @@ $failure->isTransient();     // retry later?
 | reason | transient |
 |---|---|
 | PolicyRejected | no |
-| Network (client threw NetworkExceptionInterface; pinned ResolutionFailed = DNS) | yes |
+| Network (client threw NetworkExceptionInterface; pinned ResolutionFailed = DNS; or the connection was lost while the body was read) | yes |
 | ClientRefused (any other ClientExceptionInterface, e.g. pinning refusal of an address) | no |
 | TooManyRedirects, InvalidRedirect | no |
 | BudgetExceeded | yes |

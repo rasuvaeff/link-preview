@@ -325,6 +325,16 @@ final class PreviewProviderTest
         Assert::same($info->siteName, 'OG site');
     }
 
+    public function anOEmbedAnswerCutShortKeepsThePreviewOfThePage(): void
+    {
+        $client = Http::client([
+            'https://example.com/p' => Http::html('<head><link rel="alternate" type="application/json+oembed" href="/oembed"><title>Fine</title></head>'),
+            'https://example.com/oembed' => Http::broken('application/json', '{"type":"rich",'),
+        ]);
+
+        Assert::same($this->provider($client)->preview(url: 'https://example.com/p')->unwrap()->title, 'Fine');
+    }
+
     public function aBrokenOEmbedEndpointDoesNotSpoilThePreview(): void
     {
         $page = '<head><link rel="alternate" type="application/json+oembed" href="http://10.0.0.1/oembed"><title>Fine</title></head>';

@@ -54,6 +54,34 @@ final class FetcherTest
         Assert::same($page->redirects, 0);
     }
 
+    public function aConnectionLostWhileThePageIsReadIsANetworkFailure(): void
+    {
+        $client = Http::client(['https://example.com/' => Http::broken('text/html', '<p>hi')]);
+
+        $failure = $this->fetcher($client)->fetch(url: 'https://example.com/')->error();
+
+        Assert::same($failure?->reason, FetchFailureReason::Network);
+        Assert::true($failure->isTransient());
+    }
+
+    public function aConnectionLostWhileMediaIsReadIsANetworkFailure(): void
+    {
+        $client = Http::client(['https://example.com/a.png' => Http::broken('image/png', 'PNG')]);
+
+        $result = $this->fetcher($client)->fetchMedia(url: 'https://example.com/a.png', acceptedTypes: ['image/*'], maxBytes: 100);
+
+        Assert::same($result->error()?->reason, FetchFailureReason::Network);
+    }
+
+    public function aBodyOverTheLimitIsTooLargeEvenIfTheConnectionDropsNext(): void
+    {
+        $client = Http::client(['https://example.com/' => Http::broken('text/html', 'four')]);
+
+        $result = $this->fetcher($client, maxBodyBytes: 3)->fetch(url: 'https://example.com/');
+
+        Assert::same($result->error()?->reason, FetchFailureReason::TooLarge);
+    }
+
     public function charsetIsOptional(): void
     {
         $client = Http::client(['https://example.com/' => Http::html('x', 'application/xhtml+xml')]);

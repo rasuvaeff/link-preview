@@ -115,7 +115,7 @@ $previewer = new CachedPreviewProvider($provider, $psr16Cache, ttlSeconds: 900);
 | `reason` | Когда | `isTransient()` |
 |---|---|---|
 | `PolicyRejected` | URL, цель редиректа или `pageUrl` у `fromHtml()` отвергнуты `UrlPolicy` | нет |
-| `Network` | клиент бросил `NetworkExceptionInterface` (соединение, DNS — включая `ResolutionFailed` у pinned-http-client —, таймаут) | **да** |
+| `Network` | клиент бросил `NetworkExceptionInterface` (соединение, DNS — включая `ResolutionFailed` у pinned-http-client —, таймаут) или соединение оборвалось при чтении тела | **да** |
 | `ClientRefused` | клиент бросил любой другой `ClientExceptionInterface` (пиннинг-клиент нашёл запрещённый адрес) | нет |
 | `TooManyRedirects`, `InvalidRedirect` | цепочка редиректов слишком длинная или `Location` непригоден | нет |
 | `BudgetExceeded` | `chainBudgetSeconds` исчерпан между хопами | **да** |

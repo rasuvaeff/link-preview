@@ -115,7 +115,7 @@ A failed preview is a `PreviewFailure`: `reason` (`PreviewFailureReason`), `stat
 | `reason` | When | `isTransient()` |
 |---|---|---|
 | `PolicyRejected` | the URL, a redirect target or the `pageUrl` of `fromHtml()` is refused by `UrlPolicy` | no |
-| `Network` | the client threw a `NetworkExceptionInterface` (connect, DNS — pinned-http-client's `ResolutionFailed` included —, timeout) | **yes** |
+| `Network` | the client threw a `NetworkExceptionInterface` (connect, DNS — pinned-http-client's `ResolutionFailed` included —, timeout), or the connection was lost while the body was read | **yes** |
 | `ClientRefused` | the client threw any other `ClientExceptionInterface` (a pinning client found a forbidden address) | no |
 | `TooManyRedirects`, `InvalidRedirect` | the redirect chain is too long, or a `Location` is unusable | no |
 | `BudgetExceeded` | `chainBudgetSeconds` ran out between hops | **yes** |
